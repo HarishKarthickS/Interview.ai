@@ -1502,7 +1502,6 @@ body {
   transform: translateY(-5px);
 }
 /* .dark-mode .active-panel specific shadow handled by variable adjustment for --shadow-lg and --accent-color-glow if needed */
-}
 
 /* Question transition animation */
 @keyframes questionSlide {
@@ -1563,7 +1562,6 @@ body {
 /* Final check for any remaining local variables or hardcoded values that conflict with the theme. */
 /* The local :root and .speech-processor variable blocks have been removed in prior refactoring of this file. */
 /* All specific .dark-mode class selectors have been removed from this file. */
-}
 
 @keyframes pulse-border {
   0% {

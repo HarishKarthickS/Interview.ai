@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'; // Added useNavigate
+import { Link, useLocation, useNavigate } from 'react-router-dom'; // Added useNavigate
 import { useTheme } from '../context/ThemeContext';
 import ThemeToggle from '../components/ThemeToggle';
 import { getInterviewById, deleteInterview } from '../utils/api'; // Import API functions
