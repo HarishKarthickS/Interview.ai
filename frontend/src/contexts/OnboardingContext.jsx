@@ -4,24 +4,17 @@ const OnboardingContext = createContext();
 
 export const OnboardingProvider = ({ children }) => {
   const [showOnboarding, setShowOnboarding] = useState(false);
-  const [onboardingCompleted, setOnboardingCompleted] = useState(false);
-  
-  // Check if first visit
+  const [onboardingCompleted, setOnboardingCompleted] = useState(
+    () => localStorage.getItem('onboardingCompleted') === 'true'
+  );
+
   useEffect(() => {
-    const hasCompletedOnboarding = localStorage.getItem('onboardingCompleted');
-    
-    if (hasCompletedOnboarding === 'true') {
-      setOnboardingCompleted(true);
-    } else {
-      // Auto-show onboarding for first-time users after a short delay
-      const timer = setTimeout(() => {
-        setShowOnboarding(true);
-      }, 1000);
-      
-      return () => clearTimeout(timer);
-    }
-  }, []);
-  
+    if (onboardingCompleted) return;
+
+    const timer = setTimeout(() => setShowOnboarding(true), 1000);
+    return () => clearTimeout(timer);
+  }, [onboardingCompleted]);
+
   const startOnboarding = () => {
     setShowOnboarding(true);
   };

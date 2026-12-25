@@ -29,7 +29,7 @@ const SpeechProcessor = ({ questions, onTranscriptUpdate }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [showHelpTips, setShowHelpTips] = useState(false);
   const [activePanel, setActivePanel] = useState('question');
-  const [wordCount, setWordCount] = useState(0);
+  const wordCount = transcript.split(/\s+/).filter(Boolean).length;
   const [animateQuestion, setAnimateQuestion] = useState(false);
   
   // Refs
@@ -74,15 +74,6 @@ const SpeechProcessor = ({ questions, onTranscriptUpdate }) => {
       }, 5000);
     }
   }, [toast]);
-
-  // Calculate word count when transcript changes
-  useEffect(() => {
-    if (transcript) {
-      setWordCount(transcript.split(/\s+/).filter(Boolean).length);
-    } else {
-      setWordCount(0);
-    }
-  }, [transcript]);
 
   // Initialize speech recognition
   const initSpeechRecognition = useCallback(() => {
@@ -767,7 +758,7 @@ const SpeechProcessor = ({ questions, onTranscriptUpdate }) => {
               tabIndex={0}
               aria-label={`Go to question ${index + 1}`}
               aria-current={index === currentQuestionIndex ? 'step' : undefined}
-              onKeyDown={(e) => {
+              onKeyDown={async (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
                   if (isRecording) {
