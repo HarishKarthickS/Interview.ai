@@ -157,13 +157,7 @@ const updateInterview = async (req, res) => {
   }
 };
 
-module.exports = {
-  createInterview,
-  getInterviews,
-  getInterviewById,
-  updateInterview,
-  deleteInterview, // Added for export
-};
+
 
 // @desc    Delete an interview
 // @route   DELETE /api/interviews/:id
@@ -195,4 +189,12 @@ const deleteInterview = async (req, res) => {
     }
     res.status(500).json({ message: 'Server error' });
   }
-}; 
+};
+
+module.exports = {
+  createInterview,
+  getInterviews,
+  getInterviewById,
+  updateInterview,
+  deleteInterview,
+};

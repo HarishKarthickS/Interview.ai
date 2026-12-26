@@ -767,7 +767,7 @@ const SpeechProcessor = ({ questions, onTranscriptUpdate }) => {
               tabIndex={0}
               aria-label={`Go to question ${index + 1}`}
               aria-current={index === currentQuestionIndex ? 'step' : undefined}
-              onKeyDown={(e) => {
+              onKeyDown={async (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
                   if (isRecording) {
